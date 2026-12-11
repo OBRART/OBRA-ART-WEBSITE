@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyril Debon — Golden Wind, Choux, Fauna</title>
+<meta name="claude:search" content="An online viewing room for the painter and ceramist Cyril Debon, presented by OBRA Art Projects. Visitors scroll through three series, Golden Wind, Choux and Fauna, with works revealed by scroll animations, a horizontal gallery and a full-screen viewer. White gallery walls and serif lettering, like an exhibition catalogue.">
+<style>
+/* VOICE: a quiet gallery catalogue, white walls, the work does the talking
+   IDEA: an exhibition walk-through; like the nesting doll, each series opens onto the next
+   PICTURE: the three series covers fanned like catalogues, then full-bleed openers per series
+   COLOUR and TYPE: white wall, black ink, gold from the frames as the one accent; Romie throughout
+   LAYOUT: one chapter per series: sticky cover opener, short text, then a hang suited to the series */
+@font-face{font-family:Romie;src:url(fonts/romie-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Romie;src:url(fonts/romie-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Romie;src:url(fonts/romie-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#707070;--line:#e6e6e6;--gold:#a8833a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Romie,Georgia,"Times New Roman",serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.r{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.1,1)}
+.r.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .4s}
+nav.hide{transform:translateY(-100%)}
+nav .brand{font-size:14px;letter-spacing:.22em;text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;padding:0;list-style:none;font-size:15px}
+nav ul a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+nav ul a:hover,nav ul a.on{border-color:var(--ink)}
+@media(max-width:600px){nav{justify-content:center}nav .brand{display:none}nav ul{gap:4px 16px;font-size:14px}}
+</style>
+<div id="bar"></div>
+<nav id="nav"><a class="brand" href="#top">OBRA ART PROJECTS</a>
+<ul><li><a href="#golden-wind">Golden Wind</a></li><li><a href="#choux">Choux</a></li><li><a href="#fauna">Fauna</a></li><li><a href="#cyril-debon" id="artBtn">Cyril Debon</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+
+<style>
+.hero{position:relative;height:190vh}
+.hero .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(80px,12vh,120px) 16px 5vh}
+.fan{position:relative}
+.fan img{position:absolute;left:50%;top:50%;height:min(42vh,58vw);width:auto;background:#fff;box-shadow:0 24px 50px -22px rgba(0,0,0,.3);will-change:transform;translate:-50% -50%}
+.hero h1{margin:0 0 2vh;font-weight:400;font-size:clamp(38px,6.2vw,92px);line-height:1;letter-spacing:.04em;text-align:center;will-change:transform}
+.hero .sub{text-align:center;font-size:clamp(15px,1.6vw,18px);margin-top:2vh}
+.hero .sub i{color:var(--soft)}
+.cue{display:block;margin:10px auto 0;width:1px;height:34px;background:var(--ink);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:600px){.fan img{height:min(36vh,50vw)}}
+</style>
+<header class="hero" id="top">
+  <div class="stick">
+    <h1 id="ttl">CYRIL DEBON</h1>
+    <div class="fan" id="fan">
+      <img src="img/gw01.jpg" alt="mignonne, Golden Wind series">
+      <img src="img/fa04.jpg" alt="guitar solo and onion, Fauna series">
+      <img src="img/ch05.jpg" alt="God works in mysterious ways, Choux series">
+    </div>
+    <div class="sub">Available works, presented by OBRA Art Projects<span class="cue"></span></div>
+  </div>
+</header>
+
+<style>
+.intro{max-width:780px;margin:0 auto;padding:clamp(60px,10vw,140px) max(5vw,20px) clamp(40px,6vw,80px);text-align:center}
+.intro p{font-size:clamp(22px,3vw,34px);line-height:1.3;margin:0;text-wrap:balance}
+.intro p i{color:var(--gold)}
+</style>
+<section class="intro"><p class="r">Paintings that fit in a hand, frames shaped in clay, and a lot of humour. Three series by Cyril Debon: <i>Golden Wind</i>, <i>Choux</i> and <i>Fauna</i>.</p></section>
+
+<style>
+.open{position:relative;height:170vh}
+.open .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.open .ph{position:absolute;inset:0;clip-path:inset(var(--c,18%) round 4px);will-change:clip-path}
+.open .ph img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.15));will-change:transform}
+.open .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.28),rgba(0,0,0,0) 70%)}
+.open h2{position:relative;z-index:2;margin:0;color:#fff;font-weight:400;font-size:clamp(44px,9vw,120px);line-height:1;text-align:center;opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0)) * 30px))}
+.open h2 small{display:block;font-size:clamp(14px,1.4vw,17px);margin-top:14px;font-style:italic}
+.open.poster .ph{background:#fff}
+.open.poster .ph img{object-fit:contain;padding:9vh 6vw 13vh}
+.open.poster .ph::after{display:none}
+.open.poster h2{position:absolute;bottom:5vh;left:0;right:0;color:var(--ink)}
+.open.poster h2 small{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.shead{text-align:center;padding:clamp(90px,14vw,190px) max(5vw,20px) 0}
+.shead h2{font-weight:400;font-size:clamp(44px,7vw,96px);line-height:1;margin:0}
+.shead p{margin:14px 0 0;font-style:italic;color:var(--soft);font-size:16px}
+.lede{max-width:700px;margin:0 auto;padding:clamp(50px,8vw,110px) max(5vw,20px) clamp(30px,5vw,60px)}
+.lede p{font-size:clamp(19px,2.2vw,24px);line-height:1.45;margin:0;text-wrap:pretty}
+.lede .meta{display:block;margin-top:18px;font-size:15px;color:var(--soft)}
+.cap{font-size:15px;line-height:1.45;margin-top:14px}
+.cap i{font-size:17px}
+.cap span{color:var(--soft);display:block}
+.zoom{cursor:zoom-in;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.zoom:hover{transform:translateY(-6px)}
+.zoom:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+</style>
+
+<style>
+.wall{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(40vw,230px),1fr));gap:clamp(36px,5vw,70px) clamp(24px,4vw,56px);align-items:end}
+#ch.wall{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px;gap:clamp(40px,6vw,90px) clamp(24px,5vw,70px)}
+.wall figure{margin:0;transition-delay:calc(var(--d,0) * 80ms)}
+.wall .zoom{display:grid;place-items:center;aspect-ratio:1;background:#fff}
+.wall .zoom img{position:absolute;left:50%;top:50%;translate:-50% -50%;width:auto;height:auto;max-width:var(--s,100%);max-height:var(--s,100%)}
+.wall .zoom{position:relative;overflow:hidden}
+.wall .zoom::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,236,180,.55) 50%,transparent 58%);transform:translateX(-120%);transition:transform .9s ease;pointer-events:none;mix-blend-mode:screen}
+.wall .zoom:hover::after{transform:translateX(120%)}
+.full{position:relative;height:120vh;overflow:hidden;margin:clamp(40px,8vw,100px) 0 0}
+.full img{position:absolute;left:0;width:100%;height:140%;top:-20%;object-fit:cover;will-change:transform}
+.full.wide{height:auto;max-width:1240px;margin-left:auto;margin-right:auto;padding:0 max(4vw,16px)}
+.full.wide img{position:static;width:auto;max-width:100%;max-height:82vh;height:auto;margin:0 auto}
+.full.wide figcaption{position:static;color:var(--soft);text-shadow:none;margin-top:12px;text-align:center}
+.studio{max-width:1240px;margin:clamp(40px,8vw,100px) auto 0;padding:0 max(4vw,16px);text-align:center}
+.studio img{display:block;width:auto;height:auto;max-width:100%;max-height:82vh;margin:0 auto}
+.studio figcaption{color:var(--soft);font-style:italic;font-size:15px;margin-top:12px}
+.full figcaption{position:absolute;right:max(4vw,16px);bottom:22px;color:#fff;font-size:15px;font-style:italic;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+</style>
+<section id="golden-wind">
+  <header class="shead r"><h2>Golden Wind</h2><p>2026 · 22 works</p></header>
+  <div class="lede r"><p>Tiny oil paintings on paper, only a few centimetres across, held in ceramic frames finished with gold luster. Apples, ducks and garlic return from one painting to the next, under stormy skies, moons and sunsets.</p></div>
+  <div class="wall" id="gw"></div>
+  <figure class="full" data-par><img src="img/cover_gw.jpg" alt="All the Golden Wind miniatures gathered together" loading="lazy"><figcaption>Golden Wind, studio view</figcaption></figure>
+</section>
+
+<section id="choux">
+  <header class="shead r"><h2>Choux</h2><p>2025 · 5 works</p></header>
+  <div class="lede r"><p>Small oil paintings held in sculpted, glazed earthenware frames that become part of the image. The chou, a humble vegetable, turns into a character: a little guy, a hitchhiker, a traveller about to leave.</p></div>
+  <div class="wall" id="ch"></div>
+</section>
+
+<section id="fauna">
+  <header class="shead r"><h2>Fauna</h2><p>2026 · 18 works</p></header>
+  <div class="lede r"><p>Oil paintings on paper held in sculpted, glazed ceramic frames. Apples, onions and leeks become characters, sometimes alongside strange hybrid creatures, under bursting suns, swirling skies and night landscapes.</p></div>
+  <div class="wall" id="fa"></div>
+  <figure class="studio"><img src="img/fauna_studio_view.jpg" width="1790" height="1417" alt="Three Fauna paintings leaning against the studio wall"><figcaption>Studio view: nuit française, what’s your family name ?, gliding</figcaption></figure>
+</section>
+
+
+
+<style>
+.contact{text-align:center;padding:clamp(80px,12vw,160px) max(5vw,20px) 50px}
+.contact img{width:64px;margin:0 auto 18px}
+.contact .nm{font-size:clamp(18px,2.4vw,24px);letter-spacing:.3em;padding-left:.3em;margin:0 0 8px}
+.contact .tag{color:var(--ink);margin:0 0 40px}
+.contact .ask{font-size:clamp(20px,2.4vw,26px);margin:0 auto 26px;max-width:30ch;text-wrap:balance}
+.contact ul{list-style:none;padding:0;margin:0;line-height:2.1}
+.contact ul a{text-decoration:none;border-bottom:1px solid var(--line)}
+.contact ul a:hover{border-color:var(--ink)}
+.contact .copy{margin-top:70px;font-size:13px;font-style:italic;color:var(--soft)}
+</style>
+<footer class="contact" id="contact">
+  <p class="ask r" style="margin-bottom:60px">For prices and availability, write to us. The price list is sent on request.</p>
+  <img class="r" src="img/poupee.svg" alt="OBRA Art Projects nesting doll logo">
+  <p class="nm r">OBRA ART PROJECTS</p>
+  <p class="tag r">Open it. Discover the next one.</p>
+  <ul class="r"><li><a href="mailto:info@obra-art.com">info@obra-art.com</a></li><li><a href="https://www.instagram.com/obra__art/">@obra__art</a></li><li><a href="https://obraobra.com">obraobra.com</a></li></ul>
+  <p class="copy">All images © Cyril Debon. Courtesy of the artist and OBRA Art Projects.</p>
+</footer>
+
+
+<style>
+.dr{position:fixed;inset:0;z-index:40;visibility:hidden;transition:visibility 0s .6s}
+.dr.show{visibility:visible;transition:none}
+.dr .veil{position:absolute;inset:0;background:rgba(20,20,20,.35);opacity:0;transition:opacity .5s}
+.dr.show .veil{opacity:1}
+.dr .pan{position:absolute;top:0;right:0;bottom:0;width:min(760px,100%);background:#fff;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .6s cubic-bezier(.2,.7,.1,1);padding:28px clamp(20px,5vw,64px) 60px}
+.dr.show .pan{transform:none}
+.dr .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(24px,5vh,48px)}
+.dr .top button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;background:#fff;border:1px solid var(--line);border-radius:22px;cursor:pointer;color:var(--ink)}
+.dr .top button:hover,.dr .top button:focus-visible{border-color:var(--ink);outline:none}
+.dr h2{font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1;margin:0 0 8px}
+.dr h2.sig{margin:0 0 14px}
+.dr h2.sig img{width:min(340px,70%);height:auto;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.5,0,.2,1) .35s}
+.dr.show h2.sig img{clip-path:inset(0 0 0 0)}
+.dr .born{font-style:italic;color:var(--soft);margin:0 0 26px}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:30px;position:sticky;top:-28px;background:#fff;padding-top:10px;z-index:1}
+.tabs button{font:inherit;font-size:17px;background:none;border:0;padding:10px 0 12px;cursor:pointer;color:var(--soft);border-bottom:1px solid transparent;margin-bottom:-1px;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tp{display:none}.tp.on{display:block;animation:up .6s cubic-bezier(.2,.7,.1,1)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.tp p{margin:0 0 1.1em;max-width:62ch}
+.tp .pic{margin:0 0 28px;width:auto;max-width:100%;max-height:62vh}
+.cv h3{font-weight:400;font-size:13px;letter-spacing:.04em;color:var(--soft);margin:30px 0 8px;text-transform:none}
+.cv h3:first-child{margin-top:0}
+.cv ul{list-style:none;margin:0;padding:0}
+.cv li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.cv li b{font-weight:400;color:var(--soft)}
+.cv li i{font-style:italic}
+.press a.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);text-decoration:none}
+.press a.it:last-of-type{border-bottom:1px solid var(--line)}
+.press a.it b{font-weight:400;color:var(--soft)}
+.press a.it strong{font-weight:400;font-size:20px;display:block}
+.press a.it span{color:var(--soft);font-size:15px}
+.press a.it em{font-style:normal;transition:transform .3s}
+.press a.it:hover em{transform:translateX(6px)}
+.links{margin-top:34px;font-size:15px;color:var(--soft)}
+.links a{color:var(--ink)}
+</style>
+<div class="dr" id="dr" aria-hidden="true">
+  <div class="veil" id="drv"></div>
+  <aside class="pan" role="dialog" aria-modal="true" aria-labelledby="drh">
+    <div class="top"><span style="font-size:13px;letter-spacing:.22em">OBRA ART PROJECTS</span><button id="drx">Close</button></div>
+    <h2 id="drh" class="sig"><img src="img/signature.png" alt="Cyril Debon"></h2>
+    <p class="born">Born 1987, Bruges. Lives and works in Paris. Studio at POUSH, Aubervilliers.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="t-bio" id="b-bio">Biography</button>
+      <button role="tab" aria-selected="false" aria-controls="t-cv" id="b-cv">CV</button>
+      <button role="tab" aria-selected="false" aria-controls="t-press" id="b-press">Press</button>
+    </div>
+    <div class="tp on" id="t-bio" role="tabpanel" aria-labelledby="b-bio">
+      <img class="pic" src="img/portrait.jpg" alt="Cyril Debon sitting in a cane armchair, drinking from a mug" loading="lazy">
+      <p>Cyril Debon is a painter and ceramist. Humour and play run through everything he makes, but they are never only a joke: behind them are emotions everyone recognises. Trained at the École supérieure des Beaux-Arts de Bordeaux, he moves freely between high art and popular culture.</p>
+      <p>In ceramics he works with animal and anthropomorphic figures, frogs, bats, dachshunds, placed in whimsical, slightly absurd situations. His painting starts from a figuration rooted in historical and academic references, which over the years has loosened into something freer and more expressive. He is also the founder of Mannequin Madelaine, an imaginary modelling agency whose ceramic characters return from show to show.</p>
+      <p>Debon believes in taking pleasure in everyday life. His exhibitions often bring ceramics, cooking and even furniture together, as an invitation to rediscover joy and simplicity.</p>
+      <p>His work has been shown in France, Belgium, Italy and China, from Lafayette Anticipations and the Collection Lambert to a series of solo shows across China. After a group exhibition at the Zhi Art Museum in Chengdu, the museum acquired thirty paintings from his series <i>All You Can Eat</i>.</p>
+    </div>
+    <div class="tp cv" id="t-cv" role="tabpanel" aria-labelledby="b-cv">
+      <h3>Education</h3>
+      <ul><li><b>2014</b><span>École supérieure des Beaux-Arts de Bordeaux</span></li></ul>
+      <h3>Selected solo exhibitions</h3>
+      <ul id="cv-solo"></ul>
+      <h3>Selected group exhibitions and projects</h3>
+      <ul id="cv-group"></ul>
+      <h3>Also shown at</h3>
+      <ul><li><b>—</b><span>Lafayette Anticipations, Paris · Deborah Bowmann, Brussels · Placement Produit, Aubervilliers · Double V Gallery, Marseille</span></li></ul>
+      <h3>Collections</h3>
+      <ul><li><b>2025</b><span>Zhi Art Museum, Chengdu, China: thirty paintings from <i>All You Can Eat</i></span></li></ul>
+      <h3>Studio</h3>
+      <ul><li><b>now</b><span>POUSH, artists’ residency, Aubervilliers</span></li></ul>
+    </div>
+    <div class="tp press" id="t-press" role="tabpanel" aria-labelledby="b-press">
+      <div id="pr"></div>
+      <p class="links">More on the artist’s own site, <a href="https://cyrildebon.com">cyrildebon.com</a>, and on Instagram, <a href="https://www.instagram.com/cyrildebon/">@cyrildebon</a>.</p>
+    </div>
+  </aside>
+</div>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(255,255,255,.97);display:none;grid-template-rows:1fr auto;padding:60px max(4vw,16px) 24px}
+.lb.show{display:grid;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lb .st{display:grid;place-items:center;min-height:0}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .info{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;padding-top:16px}
+.lb .cap{margin:0}
+.lb .btns{display:flex;gap:8px}
+.lb button{font:inherit;font-size:15px;min-width:44px;min-height:44px;padding:0 16px;background:#fff;border:1px solid var(--line);border-radius:22px;cursor:pointer;color:var(--ink)}
+.lb button:hover,.lb button:focus-visible{border-color:var(--ink);outline:none}
+.lb .x{position:absolute;top:12px;right:max(4vw,16px)}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+  <button class="x" id="lbx" aria-label="Close">Close</button>
+  <div class="st"><img id="lbi" alt=""></div>
+  <div class="info"><div class="cap" id="lbc"></div><div class="btns"><button id="lbp" aria-label="Previous work">←</button><button id="lbn" aria-label="Next work">→</button></div></div>
+</div>
+
+<script>
+{
+const D={"gw": [{"i": "gw01.jpg", "t": "mignonne", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 6 cm", "w": 1000, "h": 788}, {"i": "gw02.jpg", "t": "grinch", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 6 cm", "w": 1000, "h": 795}, {"i": "gw03.jpg", "t": "entre-deux", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 6 cm", "w": 1000, "h": 735}, {"i": "gw04.jpg", "t": "nuit violette", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 6 cm", "w": 1000, "h": 838}, {"i": "gw05.jpg", "t": "fou", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 6 cm", "w": 1000, "h": 853}, {"i": "gw06.jpg", "t": "duo-fesses", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 6 cm", "w": 1000, "h": 811}, {"i": "gw07.jpg", "t": "fureur (passion?)", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 6 cm", "w": 1000, "h": 770}, {"i": "gw08.jpg", "t": "nouvelle pomme", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "7 × 6 cm", "w": 1000, "h": 969}, {"i": "gw09.jpg", "t": "nights over Egypt", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 6 cm", "w": 1000, "h": 766}, {"i": "gw10.jpg", "t": "quick story", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "13,5 × 11 cm", "w": 1000, "h": 981}, {"i": "gw11.jpg", "t": "pouting duck", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "14,5 × 11,7 cm", "w": 1000, "h": 885}, {"i": "gw12.jpg", "t": "hot wheat", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "9 × 6,8 cm", "w": 1000, "h": 893}, {"i": "gw13.jpg", "t": "normal day", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "5,2 × 5 cm", "w": 1000, "h": 752}, {"i": "gw14.jpg", "t": "twin one", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "6,6 × 5,2 cm", "w": 1000, "h": 988}, {"i": "gw15.jpg", "t": "golden", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 6 cm", "w": 1000, "h": 796}, {"i": "gw16.jpg", "t": "twin two", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "6,8 × 5,2 cm", "w": 1000, "h": 943}, {"i": "gw17.jpg", "t": "effrayant mais beau", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "7,8 × 5,3 cm", "w": 1000, "h": 714}, {"i": "gw18.jpg", "t": "fournaise", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 5,3 cm", "w": 1000, "h": 728}, {"i": "gw19.jpg", "t": "matin gris", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 5,3 cm", "w": 1000, "h": 731}, {"i": "gw20.jpg", "t": "tout parfait", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "7,9 × 6 cm", "w": 1000, "h": 985}, {"i": "gw21.jpg", "t": "souvenir de Dali", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "7,7 × 6 cm", "w": 1000, "h": 993}, {"i": "gw22.jpg", "t": "another failed blue garlic", "y": 2026, "m": "Oil on paper, wood, ceramic, gold luster", "d": "8 × 7 cm", "w": 1000, "h": 921}], "fa": [{"i": "fa01.jpg", "t": "what’s your family name ?", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "63 × 63 cm", "w": 1500, "h": 1468}, {"i": "fa02.jpg", "t": "gliding", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "63 × 63 cm", "w": 1475, "h": 1500}, {"i": "fa03.jpg", "t": "nuit française", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "60,5 × 61 cm", "w": 1500, "h": 1465}, {"i": "fa04.jpg", "t": "guitar solo and onion", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "59 × 49 cm", "w": 1326, "h": 1500}, {"i": "fa05.jpg", "t": "it is what it is", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "59 × 49 cm", "w": 1316, "h": 1500}, {"i": "fa06.jpg", "t": "friends", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "26,5 × 41 cm", "w": 1500, "h": 1016}, {"i": "fa07.jpg", "t": "apple", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "61 × 61 cm", "w": 1500, "h": 1467}, {"i": "fa08.jpg", "t": "drunk", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "15 × 11,6 cm", "w": 1296, "h": 1312}, {"i": "fa09.jpg", "t": "QUOI", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "60,5 × 32,7 cm", "w": 931, "h": 1500}, {"i": "fa10.jpg", "t": "red apple", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "14,7 × 11,3 cm", "w": 1296, "h": 1312}, {"i": "fa11.jpg", "t": "c’est bien", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "61 × 50,2 cm", "w": 1312, "h": 1500}, {"i": "fa12.jpg", "t": "triumvirat", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "61 × 51 cm", "w": 1308, "h": 1500}, {"i": "fa13.jpg", "t": "I’ve seen better days", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "26 × 20,5 cm", "w": 1500, "h": 1189}, {"i": "fa14.jpg", "t": "une certaine idée de la justice", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "61 × 60,6 cm", "w": 1500, "h": 1475}, {"i": "fa15.jpg", "t": "Hazy days", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "38,5 × 30,5 cm", "w": 1500, "h": 1195}, {"i": "fa16.jpg", "t": "long way home", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "42,5 × 33 cm", "w": 1500, "h": 1162}, {"i": "fa17.jpg", "t": "nouveaux nuages", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "61 × 50,2 cm", "w": 1335, "h": 1500}, {"i": "fa18.jpg", "t": "agitation", "y": 2026, "m": "Oil on paper, wood, ceramic frame", "d": "61 × 50,2 cm", "w": 1286, "h": 1500}], "ch": [{"i": "ch01.jpg", "t": "le petit gars (love love love)", "y": 2025, "m": "Oil on paper, wood, earthenware", "d": "30,5 × 24,5 × 4 cm", "w": 1191, "h": 1295}, {"i": "ch02.jpg", "t": "À Noeux-les-Mines", "y": 2025, "m": "Oil on paper, wood, earthenware", "d": "25 × 20 × 4 cm", "w": 1200, "h": 1275}, {"i": "ch03.jpg", "t": "petit auto-stoppeur", "y": 2025, "m": "Oil on paper, wood, earthenware", "d": "18 × 13 × 5 cm", "w": 1034, "h": 1164}, {"i": "ch04.jpg", "t": "Tu pars, tu pars demain ?", "y": 2025, "m": "Oil on paper, wood, earthenware", "d": "30,5 × 24,5 × 4 cm", "w": 1306, "h": 1430}, {"i": "ch05.jpg", "t": "God works in mysterious ways", "y": 2025, "m": "Oil on paper, wood, earthenware", "d": "25 × 20 × 4 cm", "w": 1255, "h": 1327}]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ART='Cyril Debon';
+const all=[];
+const cap=w=>`<i>${esc(w.t)}</i>, ${w.y}<span>${esc(w.m)}<br>${esc(w.d)}</span>`;
+const fig=(w,s,k,cls,extra='')=>{const n=all.push({...w,s})-1;return `<figure class="${cls}" style="--d:${k%4}"${extra}><div class="zoom" tabindex="0" role="button" data-n="${n}" aria-label="View ${esc(w.t)}"><img src="img/${w.i}" width="${w.w}" height="${w.h}" alt="${esc(w.t)}, ${w.y}, by ${ART}" loading="lazy"></div><div class="cap">${cap(w)}</div></figure>`};
+document.getElementById('gw').innerHTML=D.gw.map((w,k)=>fig(w,'Golden Wind',k,'r')).join('');
+document.getElementById('ch').innerHTML=D.ch.map((w,k)=>fig(w,'Choux',k,'r')).join('');
+document.getElementById('fa').innerHTML=D.fa.map((w,k)=>fig(w,'Fauna',k,'r')).join('');
+/* the Golden Wind miniatures are hung at a size relative to their real width */
+const sizeWall=(id,f)=>document.querySelectorAll('#'+id+' .zoom img').forEach((im,k)=>{const cm=parseFloat(D[id][k].d.replace(',','.'));im.style.setProperty('--s',Math.min(100,f(cm))+'%')});
+sizeWall('gw',cm=>45+cm*4);sizeWall('ch',cm=>55+cm*1.5);sizeWall('fa',cm=>38+cm*1);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar=document.getElementById('bar'),nav=document.getElementById('nav');
+const fan=[...document.querySelectorAll('#fan img')];
+const opens=[...document.querySelectorAll('[data-open]')];
+const pars=[...document.querySelectorAll('[data-par] img')];
+const links=[...document.querySelectorAll('nav ul a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))||document.createElement('i'));
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+let lastY=0,hzW=0;
+const sizeHz=()=>{};
+const frame=()=>{
+  const y=scrollY,vh=innerHeight;
+  bar.style.transform=`scaleX(${y/(document.documentElement.scrollHeight-vh)})`;
+  nav.classList.toggle('hide',y>lastY&&y>vh*.5);lastY=y;
+  if(!reduce){
+    const p=clamp(y/vh);
+    const sp=innerWidth<600?27:Math.min(24,innerHeight*.33/innerWidth*100+6);
+    const pos=[[-1,-7],[0,0],[1,7]];
+    fan.forEach((im,k)=>{const [d,r]=pos[k];im.style.transform=`translate(${d*(sp*.55+p*sp*.9)}vw,${(k==1?-2:3)*p}vh) rotate(${r*(1+p)}deg) scale(${1-p*.08})`;im.style.zIndex=k==1?2:1;im.style.opacity=1-clamp((p-.7)*3)});
+    document.getElementById('ttl').style.transform=`translateY(${-p*6}vh)`;
+    opens.forEach(o=>{const r=o.getBoundingClientRect(),q=clamp(-r.top/(r.height-vh));o.style.setProperty('--c',(18*(1-clamp(q*1.6)))+'%');o.style.setProperty('--z',1.15-.15*q);o.style.setProperty('--o',clamp((q-.25)*3))});
+    pars.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const q=(r.top+r.height/2-vh/2)/vh;im.style.transform=`translateY(${q*-12}%)`});
+  } else opens.forEach(o=>{o.style.setProperty('--c','0%');o.style.setProperty('--o',1)});
+  let cur=-1;secs.forEach((s,k)=>{if(s.isConnected&&s.getBoundingClientRect().top<vh*.4)cur=k});
+  links.forEach((a,k)=>a.classList.toggle('on',k===cur));
+};
+let tick=false;
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{frame();tick=false})}},{passive:true});
+const ro=new ResizeObserver(()=>{sizeHz();frame()});ro.observe(document.body);
+addEventListener('load',()=>{sizeHz();frame()});
+sizeHz();frame();
+
+
+const SOLO=[[2026,'Superstition','Galerie Merman, Paris'],[2026,'Daisies Sing','LSA Projects, Beijing'],[2026,'One Month in Dali','Zhen Park, Shanghai'],[2026,'Il faut cultiver notre jardin','SKP Wuhan, China'],[2025,'So We Keep Moving','SKP Xi’an, China']];
+const GROUP=[[2025,'Two Scenes','Vitrines SKP Beijing'],[2025,'','Zhi Art Museum, Chengdu (group show)'],[2024,'Revenir du présent','Collection Lambert, Avignon'],[2023,'Les nouveaux potes de Marco','La Centrale Canine, curated by Michel Jocaille'],[2023,'And then an insurmountable tension, to the level of an incommensurability','Like a Little Disaster, Polignano a Mare'],[2023,'All You Can Eat','installation for the POUSH open studios, Aubervilliers'],[2022,'Solitude Club','on-site exhibition, Parc d’Ognon'],[2022,'Mannequin Madelaine (a ballet)','Galerie Hors Cadre, Paris'],[2021,'','The Community, Pantin (group show)'],['—','Amphoreus','91530 Le Marais (group show)'],[2015,'Il doit y avoir un truc dans l’eau','Biennale de Mulhouse']];
+const PRESS=[[2023,'Interview','SLOFT magazine, Edition 03','https://cyrildebon.com/2023/11/09/interview-sloft-magazine/'],[2022,'Interview','Partial Magazine','https://cyrildebon.com/2022/08/04/interview-pour-partial-magazine/'],[2022,'Horse Season','Publication','https://cyrildebon.com/2022/01/19/horse-season-magazine/'],[2021,'Dog Daze','Book with texts by Lucien Debon, drawings and ceramic covers by Cyril Debon, Phenicusa Press','https://cyrildebon.com/2021/12/28/dog-daze/']];
+const li=([y,t,v])=>`<li><b>${y}</b><span>${t?`<i>${esc(t)}</i>, `:''}${esc(v)}</span></li>`;
+document.getElementById('cv-solo').innerHTML=SOLO.map(li).join('');
+document.getElementById('cv-group').innerHTML=GROUP.map(li).join('');
+document.getElementById('pr').innerHTML=PRESS.map(([y,t,v,u])=>`<a class="it" href="${u}"><b>${y}</b><span><strong>${esc(t)}</strong>${esc(v)}</span><em>→</em></a>`).join('');
+const dr=document.getElementById('dr');let drBack=null;
+const tabs=[...dr.querySelectorAll('[role=tab]')];
+const pick=b=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on)})};
+tabs.forEach((b,k)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(k+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n);n.focus()}}});
+const openDr=()=>{drBack=document.activeElement;dr.classList.add('show');dr.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('drx').focus(),50)};
+const closeDr=()=>{dr.classList.remove('show');dr.setAttribute('aria-hidden','true');document.body.style.overflow='';if(location.hash==='#cyril-debon')history.replaceState(null,'',location.pathname+location.search);drBack&&drBack.focus()};
+document.getElementById('artBtn').addEventListener('click',e=>{e.preventDefault();openDr()});
+document.getElementById('drx').onclick=closeDr;document.getElementById('drv').onclick=closeDr;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('show'))closeDr()});
+if(location.hash==='#cyril-debon')openDr();
+addEventListener('hashchange',()=>{if(location.hash==='#cyril-debon')openDr()});
+
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+let at=0,back=null;
+const show=n=>{at=(n+all.length)%all.length;const w=all[at];lbi.src='img/'+w.i;lbi.alt=`${w.t}, ${w.y}, by ${ART}`;lbc.innerHTML=`${ART} · ${esc(w.s)}<br>`+cap(w)};
+const openLb=n=>{back=document.activeElement;show(n);lb.classList.add('show');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
+const closeLb=()=>{lb.classList.remove('show');document.body.style.overflow='';back&&back.focus()};
+document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z)openLb(+z.dataset.n)});
+document.addEventListener('keydown',e=>{
+  const z=e.target.closest&&e.target.closest('.zoom');
+  if(z&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLb(+z.dataset.n);return}
+  if(!lb.classList.contains('show'))return;
+  if(e.key==='Escape')closeLb();else if(e.key==='ArrowRight')show(at+1);else if(e.key==='ArrowLeft')show(at-1);
+});
+document.getElementById('lbx').onclick=closeLb;
+document.getElementById('lbn').onclick=()=>show(at+1);
+document.getElementById('lbp').onclick=()=>show(at-1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('st'))closeLb()});
+}
+</script>
+</body>
+</html>
