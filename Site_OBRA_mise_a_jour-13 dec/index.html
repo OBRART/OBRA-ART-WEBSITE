@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBRA Art — Contemporary Art Projects</title>
+<meta name="description" content="OBRA Art is a Luxembourg-based art project championing emerging artists through exhibitions and pop-up shows. Discover works by Jomad, Miriam Dema, Chidy Wayne and more.">
+<link rel="canonical" href="https://www.obraobra.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OBRA Art — Contemporary Art Projects">
+<meta property="og:description" content="OBRA Art is a Luxembourg-based art project championing emerging artists through exhibitions and pop-up shows.">
+<meta property="og:url" content="https://www.obraobra.com/">
+<meta property="og:image" content="https://www.obraobra.com/images/hero-13.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OBRA Art — Contemporary Art Projects">
+<meta name="twitter:description" content="OBRA Art is a Luxembourg-based art project championing emerging artists through exhibitions and pop-up shows.">
+<meta name="twitter:image" content="https://www.obraobra.com/images/hero-13.jpg">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CCX6K3ZPPY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CCX6K3ZPPY');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ArtGallery",
+  "name": "OBRA Art",
+  "url": "https://www.obraobra.com/",
+  "description": "OBRA Art is a Luxembourg-based art project championing emerging artists through exhibitions and pop-up shows.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Luxembourg",
+    "addressCountry": "LU"
+  },
+  "sameAs": ["https://instagram.com/obra__art"]
+}
+</script>
+<style>
+  :root{
+    --ink:#18150f;
+    --paper:#ffffff;
+    --gold:#b8862c;
+    --rust:#bd5a2e;
+    --line:#e4ddca;
+    --muted:#726c5a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Romie', serif;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 48px;}
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(6px);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:24px 0;}
+  @font-face{font-family:'Romie';src:url('fonts/Romie-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap;}
+  @font-face{font-family:'Romie';src:url('fonts/Romie-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+  @font-face{font-family:'Romie';src:url('fonts/Romie-Medium.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap;}
+  @font-face{font-family:'Romie';src:url('fonts/Romie-Italic.woff2') format('woff2');font-weight:300 400;font-style:italic;font-display:swap;}
+  @font-face{font-family:'Romie';src:url('fonts/Romie-MediumItalic.woff2') format('woff2');font-weight:500 700;font-style:italic;font-display:swap;}
+  .logo{
+    font-family:'Romie', serif;
+    font-style:normal;
+    font-weight:400;
+    font-size:18px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    line-height:56px;
+    color:var(--ink);
+    cursor:pointer;
+    background:none; border:none;
+    position:relative;
+    display:inline-block;
+    height:56px;
+    width:280px;
+  }
+  .logo span{
+    position:absolute;
+    left:0; top:0;
+    white-space:nowrap;
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .logo .full{opacity:1; transform:translateY(0);}
+  .logo .short{
+    opacity:0; transform:translateY(6px);
+  }
+  .logo .short img{
+    height:56px; width:auto; display:block;
+  }
+  header.scrolled .logo .full{opacity:0; transform:translateY(-6px);}
+  header.scrolled .logo .short{opacity:1; transform:translateY(0);}
+  .nav-links{display:flex; gap:36px; list-style:none;}
+  .nav-links button{
+    background:none; border:none; cursor:pointer;
+    font-family:'Romie', serif;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink);
+    padding:4px 0;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .nav-links button:hover{color:var(--muted);}
+  .nav-links button.active{border-color:var(--ink); color:var(--ink);}
+  .ig-link{
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink);
+    transition:color .2s ease, transform .2s ease;
+  }
+  .ig-link:hover{color:var(--muted); transform:scale(1.08);}
+
+  main{padding-top:8px;}
+  section{display:none;}
+  section.active{display:block; animation:fade .5s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .eyebrow{
+    font-family:'Romie', serif;
+    font-weight:500;
+    font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--muted); margin-bottom:18px;
+  }
+
+  .hero-carousel{
+    position:relative;
+    margin:28px;
+    height:56vh;
+    min-height:320px;
+    max-height:540px;
+    overflow:hidden;
+    background:var(--paper);
+  }
+  .hero-slide{
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity .6s ease;
+  }
+  .hero-slide.active{opacity:1;}
+  .hero-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:44px; height:44px;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(247,243,234,0.8);
+    border:1px solid var(--line);
+    border-radius:50%;
+    cursor:pointer;
+    z-index:5;
+    color:var(--ink);
+    transition:background .2s ease, transform .2s ease;
+  }
+  .hero-arrow:hover{background:rgba(247,243,234,0.98); transform:translateY(-50%) scale(1.06);}
+  .hero-arrow.prev{left:20px;}
+  .hero-arrow.next{right:20px;}
+  @media (max-width:760px){
+    .hero-arrow{width:36px; height:36px;}
+    .hero-arrow.prev{left:10px;}
+    .hero-arrow.next{right:10px;}
+  }
+
+  /* PROJECTS */
+  .projects-head{padding:40px 0 24px; border-bottom:1px solid var(--line);}
+  .projects-head h1{
+    font-family:'Romie', serif;
+    font-weight:700;
+    font-size:52px;
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    max-width:680px;
+  }
+  .projects-head h1 span{color:var(--ink);}
+  .projects-head p{
+    margin-top:20px;
+    font-size:16px;
+    color:var(--muted);
+    max-width:480px;
+    line-height:1.7;
+  }
+
+  .project-list{padding:8px 0 100px;}
+  .project-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:start;
+    padding:48px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .project-row:last-child{border-bottom:none;}
+  .project-row:nth-child(even) .project-img{order:2;}
+  .project-img{
+    aspect-ratio:4/3;
+    background:repeating-linear-gradient(135deg, #ece4cf, #ece4cf 2px, #f3ecdb 2px, #f3ecdb 16px);
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--muted);
+    font-size:12px;
+    text-align:center;
+    padding:24px;
+  }
+  .project-gallery{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    overflow:hidden;
+  }
+  .project-gallery img{
+    width:100%;
+    height:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    display:block;
+    border:1px solid var(--line);
+    transition:transform .5s ease, box-shadow .5s ease;
+    cursor:pointer;
+  }
+  .project-gallery img:hover{
+    transform:scale(1.06);
+    box-shadow:0 12px 28px rgba(24,21,15,0.18);
+    position:relative;
+    z-index:2;
+  }
+  .project-row.full{
+    display:block;
+  }
+  .project-row.full .eyebrow{margin-bottom:12px;}
+  .project-row.full .project-title{margin-top:0;}
+  .project-gallery.large{
+    margin-top:32px;
+    grid-template-columns:repeat(4, 1fr);
+  }
+  .project-bio{
+    margin-top:24px;
+    max-width:720px;
+  }
+  .project-bio p{
+    font-size:15px;
+    line-height:1.85;
+    color:#3f3b30;
+    margin-bottom:16px;
+  }
+  .project-bio strong{
+    font-family:'Romie', serif;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .gallery-label{margin-top:40px;}
+  @media (max-width:760px){
+    .project-gallery.large{grid-template-columns:repeat(2, 1fr);}
+  }
+  .project-title{
+    font-family:'Romie', serif;
+    font-weight:700;
+    font-size:30px;
+    letter-spacing:-0.01em;
+    margin-bottom:10px;
+    margin-top:8px;
+  }
+  .project-meta{font-size:15px; color:var(--muted); line-height:1.7;}
+
+  /* ABOUT */
+  .about{padding:64px 0 100px;}
+  .about-grid{display:grid; grid-template-columns:0.95fr 1fr; gap:72px; align-items:center;}
+  .about h1{
+    font-family:'Romie', serif;
+    font-weight:700;
+    font-size:46px;
+    line-height:1.06;
+    letter-spacing:-0.01em;
+    margin-bottom:28px;
+    max-width:520px;
+  }
+  .about h1 .accent{color:var(--ink);}
+  .about p{
+    font-size:16px; line-height:1.85; color:#3f3b30;
+    max-width:480px; margin-bottom:20px;
+  }
+  .signature{
+    font-family:'Romie', serif;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:0.03em;
+    color:var(--ink);
+    margin-top:6px;
+  }
+  .about-img{
+    aspect-ratio:4/5;
+    overflow:hidden;
+  }
+
+  .cta{margin-top:96px; padding-top:52px; border-top:1px solid var(--line);}
+  .cta h2{
+    font-family:'Romie', serif;
+    font-weight:600;
+    font-size:22px;
+    margin-bottom:22px;
+  }
+  .cta form{display:flex; max-width:420px; border-bottom:1.5px solid var(--ink); padding-bottom:10px;}
+  .cta input{flex:1; border:none; background:none; outline:none; font-family:'Romie', serif; font-size:15px; color:var(--ink);}
+  .cta input::placeholder{color:var(--muted);}
+  .cta button{background:none; border:none; cursor:pointer; font-family:'Romie', serif; font-weight:600; font-size:16px; color:var(--rust);}
+
+  .closer{margin-top:96px; padding-top:64px; border-top:1px solid var(--line);}
+  .closer h2{
+    font-family:'Romie', serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:64px;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  .closer h2 span{color:var(--ink);}
+
+  .end-contact{
+    margin-top:72px;
+    display:flex;
+    gap:96px;
+    flex-wrap:wrap;
+  }
+  .end-label{
+    font-family:'Romie', serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin-bottom:12px;
+  }
+  .end-value{
+    display:inline-block;
+    font-family:'Romie', serif;
+    font-size:20px;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease;
+  }
+  .end-value:hover{border-color:var(--ink);}
+  @media (max-width:760px){
+    .end-contact{gap:40px;}
+    .end-value{font-size:17px;}
+  }
+
+  .about-logo{
+    margin-top:56px;
+    display:flex;
+    justify-content:center;
+  }
+  .about-logo img{
+    height:64px;
+    width:auto;
+    opacity:0.85;
+  }
+
+  footer{border-top:1px solid var(--line); padding:26px 0;}
+  .footer-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+  .footer-row .loc{font-size:13px; color:var(--muted); letter-spacing:0.02em;}
+  .footer-links{display:flex; gap:26px; list-style:none;}
+  .footer-links button{
+    background:none; border:none; cursor:pointer;
+    font-family:'Romie', serif; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink);
+  }
+  .footer-links button.accent{color:var(--rust);}
+  .footer-link-a{
+    font-family:'Romie', serif; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    text-decoration:none; cursor:pointer;
+  }
+
+  @media (max-width:760px){
+    .wrap{padding:0 24px;}
+    .projects-head h1, .about h1{font-size:34px;}
+    .project-row, .about-grid{grid-template-columns:1fr; gap:24px;}
+    .project-row:nth-child(even) .project-img{order:0;}
+    nav{flex-wrap:wrap; row-gap:12px;}
+    .nav-links{gap:20px; width:100%; justify-content:flex-start;}
+    .footer-row{flex-direction:column; align-items:flex-start;}
+    .hero-carousel{margin:14px;}
+  }  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap">
+    <nav>
+      <button class="logo" onclick="showSection('projects')"><span class="full">OBRA Art Projects</span><span class="short"><img src="images/poupee.png" alt="OBRA Art Projects"></span></button>
+      <ul class="nav-links">
+        <li><button data-target="projects" class="active" onclick="showSection('projects')">Projects</button></li>
+        <li><button data-target="about" onclick="showSection('about')">About</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section id="projects" class="active">
+    <div class="hero-carousel">
+      <img src="images/hero-13.jpg" alt="Contemporary artwork exhibited by OBRA Art" class="hero-slide active">
+      <img src="images/hero-14.jpg" alt="Contemporary artwork exhibited by OBRA Art" class="hero-slide">
+      <img src="images/hero-7.jpg" alt="Contemporary artwork exhibited by OBRA Art" class="hero-slide">
+      <img src="images/hero-8.jpg" alt="Contemporary artwork exhibited by OBRA Art" class="hero-slide">
+      <img src="images/hero-12.jpg" alt="Contemporary artwork exhibited by OBRA Art" class="hero-slide">
+      <button class="hero-arrow prev" onclick="heroPrev()" aria-label="Previous photo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="hero-arrow next" onclick="heroNext()" aria-label="Next photo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="wrap">
+      <div class="projects-head reveal">
+        <div class="eyebrow">Selected exhibitions</div>
+      </div>
+
+      <div class="project-list">
+
+        <div class="project-row full reveal">
+          <div>
+            <div class="eyebrow">Solo exhibition</div>
+            <div class="project-title">Jomad — Parade</div>
+            <div class="project-meta">Paris, 3–6 October 2024</div>
+            <div class="project-bio">
+              <p>OBRA Art is happy to present <em>Parade</em>, the new solo exhibition of Jomad in Paris.</p>
+              <p>Carnival tradition in the Caribbean dates back to the mid-18th century, when slavery was still a reality. In those days, carnival was much more than just a party: it was a way of reviving collective memory and satirically portraying scenes from everyday life.</p>
+              <p>Having grown up in this spirit, the question arose: "And if this were my last painting, what would I want to say to the world? I simply wanted to express the joy of being. The opportunity to wake up one morning and live another day, when so many others haven't had the chance. It becomes an innate, uncontrollable performance that unfolds before our eyes like a parade. The abundance that makes us who we are every time we wake up. A connection to an immeasurable parade. A predominant nature greater than our desires, far greater than the 'I'. That feeling of pleasure when you think about it. These are works that speak of resilience and meaning. Accepting the good fortune we already have. The state of being and wholeness."</p>
+              <p><em>Jomad attended Paris 8 University, studying architecture, civil engineering and aeronautics. Now self-taught in acrylic painting, her work is moving towards the figurative, having previously experimented with aerosol lettering. Jomad is an artist with a particular interest in faces and expressions. In her paintings, her subjects evoke their sensitivity and the unveiling of certain popular codes. She attempts to pay tribute to them by illustrating their history and environment. Moments in life reflecting their dedication, emotional experiences and contexts. Her works highlight a contemplative vision of cultural cross-fertilization and reflect a desire to blend genres.</em></p>
+            </div>
+          </div>
+          <div class="eyebrow gallery-label">Works exhibited</div>
+          <div class="project-gallery large">
+            <img src="images/jomad-1.jpg" alt="Jomad Parade exhibition storefront, Paris">
+            <img src="images/jomad-2.jpg" alt="Jomad Parade installation view">
+            <img src="images/jomad-3.jpg" alt="Jomad Parade installation view">
+            <img src="images/jomad-4.jpg" alt="Jomad Parade painting detail">
+            <img src="images/jomad-5.jpg" alt="Jomad Parade installation view">
+            <img src="images/jomad-6.jpg" alt="Jomad Parade paintings">
+            <img src="images/jomad-7.jpg" alt="Opening night at Jomad Parade">
+            <img src="images/jomad-8.jpg" alt="Visitors at Jomad Parade opening">
+            <img src="images/jomad-9.jpg" alt="Jomad Parade exhibition text, Paris">
+          </div>
+        </div>
+
+        <div class="project-row full reveal">
+          <div>
+            <div class="eyebrow">Exhibition</div>
+            <div class="project-title">Miriam Dema &amp; Chidy Wayne</div>
+            <div class="project-meta">Duo Show — Barcelona, 4–7 May 2023</div>
+            <div class="project-bio">
+              <p>OBRA Art opened its inaugural exhibition in Barcelona in May 2023 with a presentation of works by Miriam Dema and Chidy Wayne.</p>
+              <p><strong>Miriam Dema</strong> currently lives and works in Barcelona. Her work is a tribute to the beauty of imperfection and the generosity of life in moments of splendour. She seeks to represent the presence of humans in everyday elements and nature, depicting scenarios that evoke warmth and relaxation and include elements of Mediterranean culture. She uses wax crayons and oil pastels for their imprecision and roughness, and usually works with oil paint on wooden boards, painting intuitively and from memory.</p>
+              <p><strong>Chidy Wayne</strong> is a Spanish-Guinean multidisciplinary artist based in Barcelona, working across painting, sculpture, illustration and music. Seeking work that is both aesthetic and conceptual, he creates a personal code of signs and motifs using quick, bold strokes that present universal themes of existence, identity and internal conflict — influenced by the artistic avant-garde as well as ancestral and cultural elements.</p>
+              <p>The exhibition was held in a typical Catalan apartment with a live performance by flamenco guitarist Rafael Ulecia.</p>
+            </div>
+          </div>
+          <div class="eyebrow gallery-label">Works exhibited</div>
+          <div class="project-gallery large">
+            <img src="images/duo-1.jpg" alt="Duo show installation view">
+            <img src="images/duo-2.jpg" alt="Duo show installation view">
+            <img src="images/duo-3.jpg" alt="Duo show installation view">
+            <img src="images/duo-4.jpg" alt="Duo show installation view">
+            <img src="images/duo-5.jpg" alt="Rafael Ulecia performing live at the opening">
+            <img src="images/duo-6.jpg" alt="Chidy Wayne signed print, Barcelona 2023">
+            <img src="images/duo-7.jpg" alt="Duo show installation view">
+            <img src="images/duo-8.jpg" alt="Duo show installation view">
+            <img src="images/duo-9.jpg" alt="Duo show installation view">
+            <img src="images/duo-10.jpg" alt="Duo show installation view">
+            <img src="images/duo-11.jpg" alt="Duo show installation view">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="about-grid reveal">
+        <div>
+          <div class="eyebrow">About OBRA</div>
+          <h1>Hidden gems, <span class="accent">unearthed.</span></h1>
+          <p>Building on our diverse backgrounds in finance and hospitality, we are now uniting our shared passion for art to champion the work of emerging artists.</p>
+          <p>Our philosophy extends beyond aesthetic appreciation; we are committed to nurturing the careers of promising talents, fostering long-term relationships, and empowering the next generation of artists.</p>
+          <p>Join us in discovering and celebrating the hidden gems of the art world.</p>
+          <div class="signature">Borja Giralt &amp; Charlotte Paritzky</div>
+        </div>
+        <div class="about-img"><img src="images/about-founders.jpg" alt="Borja Giralt &amp; Charlotte Paritzky" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+      </div>
+
+      <div class="cta reveal">
+        <h2>Want to know more?</h2>
+        <form onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Email address" required>
+          <button type="submit" aria-label="Subscribe">&rarr;</button>
+        </form>
+      </div>
+
+      <div class="end-contact reveal">
+        <div>
+          <div class="end-label">Contact</div>
+          <a href="mailto:info@obra-art.com" class="end-value">info@obra-art.com</a>
+        </div>
+        <div>
+          <div class="end-label">Follow</div>
+          <a href="https://instagram.com/obra__art" target="_blank" rel="noopener" class="end-value">@obra__art</a>
+        </div>
+      </div>
+
+      <div class="about-logo reveal">
+        <img src="images/poupee.png" alt="OBRA Art Projects">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="loc">Luxembourg &mdash; &copy; 2026 OBRA Art</div>
+  </div>
+</footer>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  document.querySelector('.nav-links button[data-target="'+id+'"]').classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+const siteHeader = document.getElementById('site-header');
+function updateHeaderOnScroll(){
+  if(window.scrollY > 40){
+    siteHeader.classList.add('scrolled');
+  } else {
+    siteHeader.classList.remove('scrolled');
+  }
+}
+window.addEventListener('scroll', updateHeaderOnScroll);
+updateHeaderOnScroll();
+
+const heroSlides = document.querySelectorAll('.hero-slide');
+let heroIndex = 0;
+function heroShow(i){
+  heroSlides[heroIndex].classList.remove('active');
+  heroIndex = (i + heroSlides.length) % heroSlides.length;
+  heroSlides[heroIndex].classList.add('active');
+}
+function heroNext(){ heroShow(heroIndex + 1); }
+function heroPrev(){ heroShow(heroIndex - 1); }
+if(heroSlides.length > 1){
+  setInterval(heroNext, 4000);
+}
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
