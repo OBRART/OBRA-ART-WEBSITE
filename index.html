@@ -15,9 +15,6 @@
 <meta name="twitter:title" content="OBRA Art — Contemporary Art Projects">
 <meta name="twitter:description" content="OBRA Art is a Luxembourg-based art project championing emerging artists through exhibitions and pop-up shows.">
 <meta name="twitter:image" content="https://www.obraobra.com/images/hero-13.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CCX6K3ZPPY"></script>
 <script>
@@ -55,8 +52,8 @@
   body{
     background:var(--paper);
     color:var(--ink);
-    font-family:'Work Sans', sans-serif;
-    font-weight:300;
+    font-family:'Romie', serif;
+    font-weight:400;
     -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:1180px; margin:0 auto; padding:0 48px;}
@@ -67,12 +64,19 @@
     backdrop-filter:blur(6px);
   }
   nav{display:flex; align-items:center; justify-content:space-between; padding:24px 0;}
+  @font-face{font-family:'Romie';src:url('fonts/Romie-Light.woff2') format('woff2');font-weight:300;font-style:normal;font-display:swap;}
+  @font-face{font-family:'Romie';src:url('fonts/Romie-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+  @font-face{font-family:'Romie';src:url('fonts/Romie-Medium.woff2') format('woff2');font-weight:500 700;font-style:normal;font-display:swap;}
+  @font-face{font-family:'Romie';src:url('fonts/Romie-Italic.woff2') format('woff2');font-weight:300 400;font-style:italic;font-display:swap;}
+  @font-face{font-family:'Romie';src:url('fonts/Romie-MediumItalic.woff2') format('woff2');font-weight:500 700;font-style:italic;font-display:swap;}
   .logo{
-    font-family:'Fraunces', serif;
+    font-family:'Romie', serif;
     font-style:normal;
-    font-weight:700;
-    font-size:21px;
-    letter-spacing:0.01em;
+    font-weight:400;
+    font-size:18px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    line-height:56px;
     color:var(--ink);
     cursor:pointer;
     background:none; border:none;
@@ -99,7 +103,7 @@
   .nav-links{display:flex; gap:36px; list-style:none;}
   .nav-links button{
     background:none; border:none; cursor:pointer;
-    font-family:'Work Sans', sans-serif;
+    font-family:'Romie', serif;
     font-size:13px;
     letter-spacing:0.14em;
     text-transform:uppercase;
@@ -123,7 +127,7 @@
   @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
 
   .eyebrow{
-    font-family:'Work Sans', sans-serif;
+    font-family:'Romie', serif;
     font-weight:500;
     font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
     color:var(--muted); margin-bottom:18px;
@@ -173,7 +177,7 @@
   /* PROJECTS */
   .projects-head{padding:40px 0 24px; border-bottom:1px solid var(--line);}
   .projects-head h1{
-    font-family:'Fraunces', serif;
+    font-family:'Romie', serif;
     font-weight:700;
     font-size:52px;
     line-height:1.04;
@@ -252,7 +256,7 @@
     margin-bottom:16px;
   }
   .project-bio strong{
-    font-family:'Fraunces', serif;
+    font-family:'Romie', serif;
     font-weight:700;
     color:var(--ink);
   }
@@ -261,7 +265,7 @@
     .project-gallery.large{grid-template-columns:repeat(2, 1fr);}
   }
   .project-title{
-    font-family:'Fraunces', serif;
+    font-family:'Romie', serif;
     font-weight:700;
     font-size:30px;
     letter-spacing:-0.01em;
@@ -274,7 +278,7 @@
   .about{padding:64px 0 100px;}
   .about-grid{display:grid; grid-template-columns:0.95fr 1fr; gap:72px; align-items:center;}
   .about h1{
-    font-family:'Fraunces', serif;
+    font-family:'Romie', serif;
     font-weight:700;
     font-size:46px;
     line-height:1.06;
@@ -288,7 +292,7 @@
     max-width:480px; margin-bottom:20px;
   }
   .signature{
-    font-family:'Fraunces', serif;
+    font-family:'Romie', serif;
     font-weight:700;
     font-size:15px;
     letter-spacing:0.03em;
@@ -302,19 +306,19 @@
 
   .cta{margin-top:96px; padding-top:52px; border-top:1px solid var(--line);}
   .cta h2{
-    font-family:'Fraunces', serif;
+    font-family:'Romie', serif;
     font-weight:600;
     font-size:22px;
     margin-bottom:22px;
   }
   .cta form{display:flex; max-width:420px; border-bottom:1.5px solid var(--ink); padding-bottom:10px;}
-  .cta input{flex:1; border:none; background:none; outline:none; font-family:'Work Sans', sans-serif; font-size:15px; color:var(--ink);}
+  .cta input{flex:1; border:none; background:none; outline:none; font-family:'Romie', serif; font-size:15px; color:var(--ink);}
   .cta input::placeholder{color:var(--muted);}
-  .cta button{background:none; border:none; cursor:pointer; font-family:'Fraunces', serif; font-weight:600; font-size:16px; color:var(--rust);}
+  .cta button{background:none; border:none; cursor:pointer; font-family:'Romie', serif; font-weight:600; font-size:16px; color:var(--rust);}
 
   .closer{margin-top:96px; padding-top:64px; border-top:1px solid var(--line);}
   .closer h2{
-    font-family:'Fraunces', serif;
+    font-family:'Romie', serif;
     font-style:italic;
     font-weight:700;
     font-size:64px;
@@ -331,7 +335,7 @@
     flex-wrap:wrap;
   }
   .end-label{
-    font-family:'Work Sans', sans-serif;
+    font-family:'Romie', serif;
     font-weight:700;
     font-size:13px;
     letter-spacing:0.14em;
@@ -341,7 +345,7 @@
   }
   .end-value{
     display:inline-block;
-    font-family:'Work Sans', sans-serif;
+    font-family:'Romie', serif;
     font-size:20px;
     color:var(--ink);
     text-decoration:none;
@@ -360,7 +364,7 @@
     justify-content:center;
   }
   .about-logo img{
-    height:34px;
+    height:64px;
     width:auto;
     opacity:0.85;
   }
@@ -371,11 +375,11 @@
   .footer-links{display:flex; gap:26px; list-style:none;}
   .footer-links button{
     background:none; border:none; cursor:pointer;
-    font-family:'Work Sans', sans-serif; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink);
+    font-family:'Romie', serif; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink);
   }
   .footer-links button.accent{color:var(--rust);}
   .footer-link-a{
-    font-family:'Work Sans', sans-serif; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    font-family:'Romie', serif; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
     text-decoration:none; cursor:pointer;
   }
 
@@ -404,7 +408,7 @@
 <header id="site-header">
   <div class="wrap">
     <nav>
-      <button class="logo" onclick="showSection('projects')"><span class="full">OBRA Art Projects</span><span class="short"><img src="images/logo.png" alt="OBRA Art Projects"></span></button>
+      <button class="logo" onclick="showSection('projects')"><span class="full">OBRA Art Projects</span><span class="short"><img src="images/poupee.png" alt="OBRA Art Projects"></span></button>
       <ul class="nav-links">
         <li><button data-target="projects" class="active" onclick="showSection('projects')">Projects</button></li>
         <li><button data-target="about" onclick="showSection('about')">About</button></li>
@@ -528,7 +532,7 @@
       </div>
 
       <div class="about-logo reveal">
-        <img src="images/logo.png" alt="OBRA Art Projects">
+        <img src="images/poupee.png" alt="OBRA Art Projects">
       </div>
     </div>
   </section>
