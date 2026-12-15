@@ -13,7 +13,7 @@
 @font-face{font-family:Romie;src:url(../fonts/GildaDisplay-Regular.woff2) format("woff2");font-weight:300 700;font-display:swap}
 :root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#6b6b6b;--line:#e6e6e6;--ochre:#a8641f;--room:#1d1915}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:60px}
+html{background:#fff;scroll-behavior:smooth;scroll-padding-top:60px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Romie,Georgia,"Times New Roman",serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -40,6 +40,7 @@ nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0;padding:0;list-style:no
 nav ul a{display:block;text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
 nav ul a:hover,nav ul a.on{border-color:var(--ink)}
 @media(max-width:600px){nav{justify-content:center}nav .brand{display:none}}
+@media(max-width:385px){nav{padding-inline:10px}nav ul{flex-wrap:nowrap;white-space:nowrap;gap:0 clamp(9px,3.6vw,14px);font-size:clamp(13px,4vw,15px)}}
 </style>
 <div id="bar"></div>
 <nav id="nav"><a class="brand" href="#top">OBRA ART PROJECTS</a>
@@ -60,7 +61,7 @@ nav ul a:hover,nav ul a.on{border-color:var(--ink)}
 </style>
 <header class="hero" id="top"><div class="stick">
   <h1 id="ttl"><img src="img/signature.png" width="1600" height="236" alt="Chidy Wayne"></h1>
-  <div></div><div class="ph" id="hp"><img src="img/hero.jpg" width="2000" height="3000" alt="Chidy Wayne walking through his studio, with Ego works on the back wall and Pugnator 087 on the right"></div>
+  <div id="hc"></div><div class="ph" id="hp"><img src="img/hero.jpg" width="2000" height="3000" alt="Chidy Wayne walking through his studio, with Ego works on the back wall and Pugnator 087 on the right"></div>
   <div class="sub">Available works, presented by OBRA Art Projects<span class="cue"></span></div>
 </div></header>
 
@@ -97,6 +98,7 @@ figure{margin:0}
 .split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 .split.rev .w{order:2}
 .solo{max-width:720px;margin:clamp(60px,9vw,130px) auto 0}
+.solo.tall{max-width:560px}
 .say{font-size:clamp(20px,2.3vw,28px);line-height:1.35;margin:0 0 1em;max-width:24ch;text-wrap:balance}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,70px) clamp(18px,3.4vw,54px);align-items:end}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,5vw,80px);max-width:820px;margin:clamp(60px,8vw,110px) auto 0}
@@ -119,7 +121,7 @@ figure{margin:0}
   <div class="box">
     <h3 class="ser first r">Pugnator</h3>
     <div class="row" id="pugnator"></div>
-    <div class="split" id="p24"><div class="r"><p class="say">A face that looks straight back, built from coffee and ink.</p></div></div>
+    <div class="solo tall" id="p24"></div>
     <h3 class="ser r">Pugna</h3>
     <div id="pugna"></div>
   </div>
@@ -323,7 +325,7 @@ const frame=()=>{
  $('bar').style.transform=`scaleX(${clamp(y/(document.documentElement.scrollHeight-vh))})`;
  nav.classList.toggle('hide',y>lastY&&y>vh*.5);lastY=y;
  const p=reduce?0:clamp(y/vh*1.25),k=1-p,m=innerWidth<601;
- hp.style.setProperty('--t',(m?20:25)*k+'%');hp.style.setProperty('--x',(m?5:12)*k+'%');hp.style.setProperty('--b',15*k+'%');
+ const hc=$('hc'),sh=hc.offsetParent.offsetHeight;hp.style.setProperty('--t',(hc.offsetTop+6)*k+'px');hp.style.setProperty('--x',(m?5:12)*k+'%');hp.style.setProperty('--b',(sh-hc.offsetTop-hc.offsetHeight)*k+'px');
  if(!reduce){
   pars.forEach(z=>{const r=z.getBoundingClientRect();if(r.bottom>0&&r.top<vh)z.firstElementChild.style.transform=`translateY(${clamp((r.top+r.height/2-vh/2)/vh,-1,1)*-7}%)`});
   $('ttl').style.transform=`translateY(${-p*5}vh)`;
@@ -335,7 +337,7 @@ const frame=()=>{
 };
 let tick=false;
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{frame();tick=false})}},{passive:true});
-const ro=new ResizeObserver(frame);ro.observe(document.body);addEventListener('load',frame);frame();
+const ro=new ResizeObserver(frame);ro.observe(document.body);ro.observe($('hc'));addEventListener('load',frame);frame();
 
 const lb=$('lb'),im=$('lbi');let at=0,back=null;
 const view=k=>{const w=W[at];im.src=`img/${w.v[k]}.jpg`;im.alt=`${name(w)}, ${w.y}, by Chidy Wayne`;[...$('lbt').children].forEach((b,i)=>b.setAttribute('aria-current',i===k))};
