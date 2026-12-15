@@ -4,18 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cyril Debon — Golden Wind, Choux, Fauna</title>
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="claude:search" content="An online viewing room for the painter and ceramist Cyril Debon, presented by OBRA Art Projects. Visitors scroll through three series, Golden Wind, Choux and Fauna, with works revealed by scroll animations, a horizontal gallery and a full-screen viewer. White gallery walls and serif lettering, like an exhibition catalogue.">
 <style>
-/* Police temporaire en attendant la licence Romie */
-@font-face{font-family:Romie;src:url(../fonts/GildaDisplay-Regular.woff2) format("woff2");font-weight:300 700;font-display:swap}
 /* VOICE: a quiet gallery catalogue, white walls, the work does the talking
    IDEA: an exhibition walk-through; like the nesting doll, each series opens onto the next
    PICTURE: the three series covers fanned like catalogues, then full-bleed openers per series
    COLOUR and TYPE: white wall, black ink, gold from the frames as the one accent; Romie throughout
    LAYOUT: one chapter per series: sticky cover opener, short text, then a hang suited to the series */
+@font-face{font-family:Romie;src:url(fonts/romie-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Romie;src:url(fonts/romie-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Romie;src:url(fonts/romie-medium.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{color-scheme:light;--bg:#fff;--ink:#141414;--soft:#707070;--line:#e6e6e6;--gold:#a8833a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
@@ -47,8 +45,10 @@ nav ul a:hover,nav ul a.on{border-color:var(--ink)}
 .hero{position:relative;height:190vh}
 .hero .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(80px,12vh,120px) 16px 5vh}
 .fan{position:relative}
-.fan img{position:absolute;left:50%;top:50%;height:min(42vh,58vw);width:auto;background:#fff;box-shadow:0 24px 50px -22px rgba(0,0,0,.3);will-change:transform;translate:-50% -50%}
+.fan img{position:absolute;left:50%;top:50%;height:min(40vh,56vw);width:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.22));will-change:transform;translate:-50% -50%}
 .hero h1{margin:0 0 2vh;font-weight:400;font-size:clamp(38px,6.2vw,92px);line-height:1;letter-spacing:.04em;text-align:center;will-change:transform}
+.hero h1 img{width:min(460px,64vw,32vh);margin:0 auto;animation:sign 1.7s cubic-bezier(.5,0,.2,1) .25s both}
+@keyframes sign{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .hero .sub{text-align:center;font-size:clamp(15px,1.6vw,18px);margin-top:2vh}
 .hero .sub i{color:var(--soft)}
 .cue{display:block;margin:10px auto 0;width:1px;height:34px;background:var(--ink);animation:cue 2s ease-in-out infinite;transform-origin:top}
@@ -57,11 +57,11 @@ nav ul a:hover,nav ul a.on{border-color:var(--ink)}
 </style>
 <header class="hero" id="top">
   <div class="stick">
-    <h1 id="ttl">CYRIL DEBON</h1>
+    <h1 id="ttl"><img src="img/signature.png" width="600" height="353" alt="Cyril Debon"></h1>
     <div class="fan" id="fan">
-      <img src="img/gw01.jpg" alt="mignonne, Golden Wind series">
-      <img src="img/fa04.jpg" alt="guitar solo and onion, Fauna series">
-      <img src="img/ch05.jpg" alt="God works in mysterious ways, Choux series">
+      <img src="img/cut_gw01.png" alt="mignonne, Golden Wind series">
+      <img src="img/cut_fa04.png" alt="guitar solo and onion, Fauna series">
+      <img src="img/cut_ch05.png" alt="God works in mysterious ways, Choux series">
     </div>
     <div class="sub">Available works, presented by OBRA Art Projects<span class="cue"></span></div>
   </div>
@@ -155,7 +155,7 @@ nav ul a:hover,nav ul a.on{border-color:var(--ink)}
 .contact .copy{margin-top:70px;font-size:13px;font-style:italic;color:var(--soft)}
 </style>
 <footer class="contact" id="contact">
-  <p class="ask r" style="margin-bottom:60px">For prices and availability, write to us. The price list is sent on request.</p>
+  <p class="ask r" style="margin-bottom:60px">For prices and availability, write to us.</p>
   <img class="r" src="img/poupee.svg" alt="OBRA Art Projects nesting doll logo">
   <p class="nm r">OBRA ART PROJECTS</p>
   <p class="tag r">Open it. Discover the next one.</p>
